@@ -1,0 +1,274 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --font-display: 'Outfit', 'DM Sans', sans-serif;
+    --font-cinema: 'Instrument Serif', Georgia, serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+    --fluid-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #070709;
+    color: #f1f5f9;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-color: #070709;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.font-cinema {
+  font-family: var(--font-cinema);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+/* Custom Sleek Red-Orange-Emerald Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(8, 8, 11, 0.92);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(220, 38, 38, 0.45), rgba(249, 115, 22, 0.4), rgba(16, 185, 129, 0.4));
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, rgba(220, 38, 38, 0.8), rgba(249, 115, 22, 0.7), rgba(16, 185, 129, 0.7));
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* GPU-composited Ambient Drift (transform-only, zero blur repaints) */
+@keyframes auroraDriftA {
+  0%, 100% {
+    transform: translate3d(-4%, -3%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(5%, 4%, 0) scale(1.06);
+  }
+}
+
+@keyframes auroraDriftB {
+  0%, 100% {
+    transform: translate3d(4%, 3%, 0) scale(1.02);
+  }
+  50% {
+    transform: translate3d(-6%, -3%, 0) scale(1.08);
+  }
+}
+
+@keyframes auroraDriftC {
+  0%, 100% {
+    transform: translate3d(0%, 0%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-4%, 4%, 0) scale(1.06);
+  }
+}
+
+.animate-aurora-a {
+  animation: auroraDriftA 24s var(--fluid-spring) infinite;
+}
+
+.animate-aurora-b {
+  animation: auroraDriftB 30s var(--fluid-spring) infinite;
+}
+
+.animate-aurora-c {
+  animation: auroraDriftC 20s var(--fluid-spring) infinite;
+}
+
+/* Precision Aperture Loader Motion */
+@keyframes liquidMorph {
+  0%, 100% {
+    border-radius: 44% 56% 60% 40% / 48% 42% 58% 52%;
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    border-radius: 60% 40% 44% 56% / 58% 58% 42% 42%;
+    transform: rotate(180deg) scale(1.05);
+  }
+}
+
+@keyframes fluidSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fluidLoaderFill {
+  0% {
+    transform: scaleX(0.08);
+  }
+  60% {
+    transform: scaleX(0.76);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes fluidTabEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.fluid-loader-blob {
+  animation: liquidMorph 4.2s ease-in-out infinite;
+  will-change: transform, border-radius;
+}
+
+.fluid-spin-slow {
+  animation: fluidSpin 3.6s linear infinite;
+  will-change: transform;
+}
+
+.fluid-spin-reverse {
+  animation: fluidSpin 2.8s linear infinite reverse;
+  will-change: transform;
+}
+
+.fluid-loader-bar {
+  animation: fluidLoaderFill 1.05s var(--fluid-spring) forwards;
+  will-change: transform;
+}
+
+.fluid-enter {
+  animation: fluidTabEnter 340ms var(--fluid-spring) both;
+}
+
+/* Editorial Studio Surfaces — matte neutral obsidian with subtle crimson/emerald tension */
+.glass-panel,
+.editorial-panel {
+  background: rgba(12, 12, 16, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-pill {
+  background: rgba(18, 18, 23, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Tactile Spring Mechanics */
+.fluid-card {
+  position: relative;
+  transition:
+    transform 320ms var(--fluid-spring),
+    border-color 240ms ease,
+    box-shadow 320ms var(--fluid-spring);
+}
+
+.fluid-card:hover {
+  transform: translate3d(0, -3px, 0);
+  border-color: rgba(220, 38, 38, 0.42);
+  box-shadow: 0 18px 36px -18px rgba(0, 0, 0, 0.85);
+}
+
+.fluid-btn {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 240ms var(--fluid-spring),
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease;
+}
+
+.fluid-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translate3d(-110%, 0, 0) skewX(-18deg);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.16) 50%,
+    transparent 100%
+  );
+  transition: transform 560ms var(--fluid-spring);
+  pointer-events: none;
+}
+
+.fluid-btn:hover::after {
+  transform: translate3d(110%, 0, 0) skewX(-18deg);
+}
+
+.fluid-btn:hover {
+  transform: translate3d(0, -1px, 0);
+}
+
+.fluid-btn:active {
+  transform: translate3d(0, 1px, 0) scale(0.98);
+}
+
+.fluid-pill {
+  transition:
+    transform 220ms var(--fluid-spring),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
+}
+
+.fluid-pill:active {
+  transform: scale(0.97);
+}
+
+/* Virtualize off-screen poster cards during fast scroll */
+.poster-card-perf {
+  content-visibility: auto;
+  contain-intrinsic-size: 230px 410px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-aurora-a,
+  .animate-aurora-b,
+  .animate-aurora-c,
+  .fluid-loader-blob,
+  .fluid-spin-slow,
+  .fluid-spin-reverse,
+  .fluid-loader-bar,
+  .fluid-enter {
+    animation: none !important;
+  }
+
+  .fluid-card,
+  .fluid-btn,
+  .fluid-pill {
+    transition: none !important;
+  }
+}
