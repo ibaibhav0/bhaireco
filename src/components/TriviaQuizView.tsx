@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { CINEPHILE_QUIZ } from '../data/movies';
 import type { Movie, QuizCategory, QuizQuestion } from '../types/movie';
+import { CustomSelect } from './CustomSelect';
 import {
   Award,
   CheckCircle2,
@@ -152,18 +153,19 @@ export const TriviaQuizView: React.FC<TriviaQuizViewProps> = ({ movies, onSelect
           </div>
 
           <div className="flex items-center gap-2">
-            <select
-              value={roundLimit}
-              onChange={(e) => {
-                setRoundLimit(Number(e.target.value));
+            <CustomSelect
+              accentColor="red"
+              value={String(roundLimit)}
+              onChange={(v) => {
+                setRoundLimit(Number(v));
                 resetProgress(false);
               }}
-              className="rounded-lg border border-white/15 bg-[#09090d] px-2.5 py-1.5 text-xs font-medium text-white"
-            >
-              <option value={10}>10 Questions</option>
-              <option value={20}>20 Questions</option>
-              <option value={99}>All Available</option>
-            </select>
+              options={[
+                { value: '10', label: '10 Questions' },
+                { value: '20', label: '20 Questions' },
+                { value: '99', label: 'All Available' },
+              ]}
+            />
 
             <button
               type="button"

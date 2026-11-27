@@ -60,20 +60,26 @@ export const HeroShowcase: React.FC<HeroShowcaseProps> = ({
       className="relative mx-auto mt-5 max-w-7xl px-4 sm:px-6"
     >
       <div className="editorial-panel relative overflow-hidden rounded-2xl p-5 sm:p-8 lg:p-10">
-        {/* Ambient crimson-orange spotlight matching active film */}
+        {/* Ambient crimson-orange spotlight matching active film (parallax depth) */}
         <div
-          className="pointer-events-none absolute -right-24 -top-24 h-[420px] w-[420px] rounded-full opacity-45"
-          style={{
-            background:
-              'radial-gradient(circle, rgba(220,38,38,0.28) 0%, rgba(249,115,22,0.09) 42%, transparent 72%)',
-          }}
+          className="parallax-layer pointer-events-none absolute -right-24 -top-24 h-[420px] w-[420px] rounded-full opacity-45"
+          style={
+            {
+              '--parallax-speed': '-0.14',
+              background:
+                'radial-gradient(circle, rgba(220,38,38,0.28) 0%, rgba(249,115,22,0.09) 42%, transparent 72%)',
+            } as React.CSSProperties
+          }
         />
         <div
-          className="pointer-events-none absolute -bottom-24 left-12 h-[360px] w-[360px] rounded-full opacity-35"
-          style={{
-            background:
-              'radial-gradient(circle, rgba(16,185,129,0.22) 0%, rgba(16,185,129,0.06) 42%, transparent 72%)',
-          }}
+          className="parallax-layer pointer-events-none absolute -bottom-24 left-12 h-[360px] w-[360px] rounded-full opacity-35"
+          style={
+            {
+              '--parallax-speed': '0.12',
+              background:
+                'radial-gradient(circle, rgba(16,185,129,0.22) 0%, rgba(16,185,129,0.06) 42%, transparent 72%)',
+            } as React.CSSProperties
+          }
         />
 
         <div className="relative z-10 grid grid-cols-1 items-center gap-8 lg:grid-cols-12">

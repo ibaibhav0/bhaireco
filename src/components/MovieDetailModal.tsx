@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { fetchActorPortrait } from '../services/posterService';
 import type { MoctaleBadge, MoctaleComment, Movie } from '../types/movie';
+import { CustomSelect } from './CustomSelect';
 import { OTTJumpBar } from './OTTJumpBar';
 import { TheatricalPoster } from './TheatricalPoster';
 import {
@@ -554,16 +555,17 @@ export const MovieDetailModal: React.FC<MovieDetailModalProps> = ({
                   placeholder="Your name / handle"
                   className="rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-xs text-white placeholder-slate-500 focus:border-orange-400 focus:outline-none"
                 />
-                <select
+                <CustomSelect
+                  accentColor="orange"
                   value={commentVerdict}
-                  onChange={(e) => setCommentVerdict(e.target.value as MoctaleBadge)}
-                  className="rounded-xl border border-white/15 bg-[#070c0a] px-3 py-2 text-xs text-white focus:border-orange-400 focus:outline-none"
-                >
-                  <option value="Perfection">Verdict: Perfection</option>
-                  <option value="Go For It">Verdict: Go For It</option>
-                  <option value="Timepass">Verdict: Timepass</option>
-                  <option value="Skip It">Verdict: Skip It</option>
-                </select>
+                  onChange={(v) => setCommentVerdict(v as MoctaleBadge)}
+                  options={[
+                    { value: 'Perfection', label: 'Verdict: Perfection' },
+                    { value: 'Go For It', label: 'Verdict: Go For It' },
+                    { value: 'Timepass', label: 'Verdict: Timepass' },
+                    { value: 'Skip It', label: 'Verdict: Skip It' },
+                  ]}
+                />
                 <input
                   type="text"
                   value={commentText}

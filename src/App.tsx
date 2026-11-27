@@ -4,12 +4,14 @@ import { AIToolsHub } from './components/AIToolsHub';
 import { AnimatedBackground } from './components/AnimatedBackground';
 import { CommandSearchModal } from './components/CommandSearchModal';
 import { CompareView } from './components/CompareView';
+import { CustomSelect } from './components/CustomSelect';
 import { FluidCinemaLoader } from './components/FluidCinemaLoader';
 import { HeroShowcase } from './components/HeroShowcase';
 import { MovieDetailModal } from './components/MovieDetailModal';
 import { MovieMapExplorer } from './components/MovieMapExplorer';
 import { Navbar, type ActiveTab } from './components/Navbar';
 import { OTTJumpBar } from './components/OTTJumpBar';
+import { ScrollReveal } from './components/ScrollReveal';
 import { TheatricalPoster } from './components/TheatricalPoster';
 import { TriviaQuizView } from './components/TriviaQuizView';
 import { UpcomingCountdownRing } from './components/UpcomingCountdownRing';
@@ -17,6 +19,7 @@ import { SettingsModal, WatchlistDrawer } from './components/UtilityModals';
 import { WatchOrdersView } from './components/WatchOrdersView';
 import { ALL_CURATED_MOVIES } from './data/movies';
 import { INDUSTRY_META, OTT_PLATFORMS } from './data/ottPlatforms';
+import { useFluidScroll } from './hooks/useFluidScroll';
 import {
   hydrateMoviePosters,
   searchAllIndianMoviesLive,
@@ -123,21 +126,8 @@ export function App() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
-  // Fluid passive scroll indicator bar (zero state re-renders)
-  useEffect(() => {
-    const updateScroll = () => {
-      if (!scrollBarRef.current) return;
-      const maxScroll = Math.max(
-        1,
-        document.documentElement.scrollHeight - window.innerHeight
-      );
-      const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
-      scrollBarRef.current.style.transform = `scaleX(${ratio})`;
-    };
-    updateScroll();
-    window.addEventListener('scroll', updateScroll, { passive: true });
-    return () => window.removeEventListener('scroll', updateScroll);
-  }, [activeTab]);
+  // Spring-lerped fluid scroll physics & top progress bar
+  useFluidScroll(scrollBarRef, activeTab);
 
   useEffect(() => {
     localStorage.setItem(STORAGE_WATCHLIST, JSON.stringify(watchlistIds));
@@ -332,7 +322,9 @@ export function App() {
           {activeTab === 'discover' && (
             <>
               {/* Rotating Circular Upcoming Movies Countdown Radar */}
-              <UpcomingCountdownRing />
+              <ScrollReveal>
+                <UpcomingCountdownRing />
+              </ScrollReveal>
 
               <HeroShowcase
                 featuredMovies={featuredHeroMovies}
@@ -390,18 +382,16 @@ export function App() {
                       </button>
                     )}
 
-                    <select
+                    <CustomSelect
+                      options={[
+                        { value: 'moctale', label: 'Sort: Moctale Perfection %' },
+                        { value: 'imdb',    label: 'Sort: IMDb Highest' },
+                        { value: 'newest',  label: 'Sort: Latest Releases' },
+                      ]}
                       value={sortBy}
-                      onChange={(e) => {
-                        setSortBy(e.target.value as typeof sortBy);
-                        setVisibleCount(30);
-                      }}
-                      className="rounded-xl border border-white/15 bg-[#0b0b0f] px-3 py-2 text-xs font-medium text-slate-200 focus:border-red-500 focus:outline-none"
-                    >
-                      <option value="moctale">Sort: Moctale Perfection %</option>
-                      <option value="imdb">Sort: IMDb Highest</option>
-                      <option value="newest">Sort: Latest Releases</option>
-                    </select>
+                      onChange={(v) => { setSortBy(v as typeof sortBy); setVisibleCount(30); }}
+                      accentColor="orange"
+                    />
                   </div>
                 </div>
 
@@ -582,15 +572,16 @@ export function App() {
                     </div>
 
                     <div className="grid grid-cols-2 gap-4 pt-1 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
-                      {filteredMovies.slice(0, visibleCount).map((movie) => (
-                        <TheatricalPoster
-                          key={movie.id}
-                          movie={movie}
-                          hydratedPosterUrl={posterMap[movie.id]}
-                          isInWatchlist={watchlistIds.includes(movie.id)}
-                          onToggleWatchlist={(_e, id) => toggleWatchlist(id)}
-                          onOpenDetail={() => setActiveMovie(movie)}
-                        />
+                      {filteredMovies.slice(0, visibleCount).map((movie, idx) => (
+                        <ScrollReveal key={movie.id} staggerMs={(idx % 10) * 35}>
+                          <TheatricalPoster
+                            movie={movie}
+                            hydratedPosterUrl={posterMap[movie.id]}
+                            isInWatchlist={watchlistIds.includes(movie.id)}
+                            onToggleWatchlist={(_e, id) => toggleWatchlist(id)}
+                            onOpenDetail={() => setActiveMovie(movie)}
+                          />
+                        </ScrollReveal>
                       ))}
                     </div>
 
@@ -619,6 +610,7 @@ export function App() {
               </section>
 
               {/* Moctale Top Comments & Cast Voices Spotlight Feed */}
+              <ScrollReveal>
               <section className="mx-auto mt-14 max-w-7xl px-4 sm:px-6">
                 <div className="editorial-panel rounded-2xl p-6 sm:p-8">
                   <div className="border-b border-white/10 pb-4">
@@ -696,6 +688,7 @@ export function App() {
                   </div>
                 </div>
               </section>
+              </ScrollReveal>
 
               {/* Editorial Navigation Launchpad */}
               <section className="mx-auto mt-10 max-w-7xl px-4 sm:px-6">
@@ -725,15 +718,15 @@ export function App() {
                       cta: 'Play Trivia',
                       tab: 'quiz' as ActiveTab,
                     },
-                  ].map((card) => (
+                  ].map((card, idx) => (
+                    <ScrollReveal key={card.title} staggerMs={idx * 60}>
                     <button
-                      key={card.title}
                       type="button"
                       onClick={() => {
                         setActiveTab(card.tab);
                         window.scrollTo({ top: 0, behavior: 'smooth' });
                       }}
-                      className="editorial-panel fluid-card group rounded-xl p-5 text-left"
+                      className="editorial-panel fluid-card group h-full w-full rounded-xl p-5 text-left"
                     >
                       <h3 className="font-display text-base font-bold text-white">
                         {card.title}
@@ -745,6 +738,7 @@ export function App() {
                         {card.cta} →
                       </span>
                     </button>
+                    </ScrollReveal>
                   ))}
                 </div>
               </section>

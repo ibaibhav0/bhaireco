@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { MOOD_PRESETS } from '../data/movies';
 import type { IndustryId, Movie } from '../types/movie';
+import { CustomSelect } from './CustomSelect';
 import { MovieAutocomplete } from './MovieAutocomplete';
 import { OTTJumpBar } from './OTTJumpBar';
 import { TheatricalPoster } from './TheatricalPoster';
@@ -310,43 +311,49 @@ export const AIToolsHub: React.FC<AIToolsHubProps> = ({
                   <label className="text-xs font-semibold uppercase tracking-wider text-slate-300">
                     3. Cinema Region
                   </label>
-                  <select
+                  <CustomSelect
+                    className="mt-1.5"
+                    size="sm"
+                    accentColor="red"
                     value={industryPref}
-                    onChange={(e) => {
-                      setIndustryPref(e.target.value as PickerIndustry);
+                    onChange={(v) => {
+                      setIndustryPref(v as PickerIndustry);
                       setPickedIndex(0);
                     }}
-                    className="mt-1.5 w-full rounded-xl border border-white/15 bg-[#09090d] px-3 py-2.5 text-xs font-medium text-white focus:border-red-500 focus:outline-none"
-                  >
-                    <option value="any">All Indian & World Cinema</option>
-                    <option value="global">World Cinema (Global & Anime)</option>
-                    <option value="salman">Salman Khan Collection</option>
-                    <option value="hindi">Bollywood (Hindi)</option>
-                    <option value="telugu">Tollywood (Telugu)</option>
-                    <option value="tamil">Kollywood (Tamil)</option>
-                    <option value="malayalam">Mollywood (Malayalam)</option>
-                    <option value="kannada">Sandalwood (Kannada)</option>
-                    <option value="regional">Marathi / Bengali / Punjabi</option>
-                  </select>
+                    options={[
+                      { value: 'any', label: 'All Indian & World Cinema' },
+                      { value: 'global', label: 'World Cinema (Global & Anime)' },
+                      { value: 'salman', label: 'Salman Khan Collection' },
+                      { value: 'hindi', label: 'Bollywood (Hindi)' },
+                      { value: 'telugu', label: 'Tollywood (Telugu)' },
+                      { value: 'tamil', label: 'Kollywood (Tamil)' },
+                      { value: 'malayalam', label: 'Mollywood (Malayalam)' },
+                      { value: 'kannada', label: 'Sandalwood (Kannada)' },
+                      { value: 'regional', label: 'Marathi / Bengali / Punjabi' },
+                    ]}
+                  />
                 </div>
 
                 <div>
                   <label className="text-xs font-semibold uppercase tracking-wider text-slate-300">
                     4. Moctale Meter Filter
                   </label>
-                  <select
+                  <CustomSelect
+                    className="mt-1.5"
+                    size="sm"
+                    accentColor="red"
                     value={moctaleTier}
-                    onChange={(e) => {
-                      setMoctaleTier(e.target.value as MoctaleTierFilter);
+                    onChange={(v) => {
+                      setMoctaleTier(v as MoctaleTierFilter);
                       setPickedIndex(0);
                     }}
-                    className="mt-1.5 w-full rounded-xl border border-white/15 bg-[#09090d] px-3 py-2.5 text-xs font-medium text-white focus:border-red-500 focus:outline-none"
-                  >
-                    <option value="perfection-goforit">Perfection + Go For It (Best)</option>
-                    <option value="perfection-only">Perfection Only (70%+)</option>
-                    <option value="goforit-only">Go For It Crowd-Pleasers</option>
-                    <option value="all">All Catalog Ratings</option>
-                  </select>
+                    options={[
+                      { value: 'perfection-goforit', label: 'Perfection + Go For It (Best)' },
+                      { value: 'perfection-only', label: 'Perfection Only (70%+)' },
+                      { value: 'goforit-only', label: 'Go For It Crowd-Pleasers' },
+                      { value: 'all', label: 'All Catalog Ratings' },
+                    ]}
+                  />
                 </div>
               </div>
 

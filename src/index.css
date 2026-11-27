@@ -254,6 +254,26 @@
   contain-intrinsic-size: 230px 410px;
 }
 
+/* Fluid Scroll Reveal & GPU Parallax Mechanics */
+.scroll-reveal {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0) scale(0.985);
+  transition:
+    opacity 520ms var(--fluid-spring),
+    transform 560ms var(--fluid-spring);
+  will-change: transform, opacity;
+}
+
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.parallax-layer {
+  transform: translate3d(0, calc(var(--scroll-y, 0px) * var(--parallax-speed, 0.14)), 0);
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-aurora-a,
   .animate-aurora-b,
@@ -268,7 +288,17 @@
 
   .fluid-card,
   .fluid-btn,
-  .fluid-pill {
+  .fluid-pill,
+  .scroll-reveal {
     transition: none !important;
+  }
+
+  .scroll-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .parallax-layer {
+    transform: none !important;
   }
 }
