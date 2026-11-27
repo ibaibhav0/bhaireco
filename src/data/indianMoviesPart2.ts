@@ -1,4 +1,4 @@
-import type { Movie } from '../types/movie';
+import type { Movie } from '../types/movie.js';
 
 export const INDIAN_MOVIES_PART_2: Movie[] = [
   // ==================== KOLLYWOOD (TAMIL) ====================

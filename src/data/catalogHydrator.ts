@@ -1,4 +1,4 @@
-import type { IndustryId, MoctaleBadge, Movie, OTTAvailability } from '../types/movie';
+import type { IndustryId, MoctaleBadge, Movie, OTTAvailability } from '../types/movie.js';
 
 export interface CompactCatalogRow {
   id: string;

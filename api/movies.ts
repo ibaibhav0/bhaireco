@@ -1,6 +1,6 @@
-import { getCatalogEngine } from './_lib/catalogIndex';
-import { errorResponse, jsonResponse, parseBoundedInt } from './_lib/http';
-import type { IndustryId, OTTPlatformId } from '../src/types/movie';
+import { getCatalogEngine } from './_lib/catalogIndex.js';
+import { errorResponse, jsonResponse, parseBoundedInt } from './_lib/http.js';
+import type { IndustryId, OTTPlatformId } from '../src/types/movie.js';
 
 const VALID_INDUSTRIES = new Set([
   'all',

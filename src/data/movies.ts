@@ -1,11 +1,11 @@
-import catalogData from './catalog1000.json';
-import { hydrateCatalogRows, type CompactCatalogRow } from './catalogHydrator';
-import { INDIAN_MOVIES_PART_1 } from './indianMoviesPart1';
-import { INDIAN_MOVIES_PART_2 } from './indianMoviesPart2';
-import { INDIAN_MOVIES_PART_3 } from './indianMoviesPart3';
-import { SALMAN_KHAN_MOVIES } from './salmanKhanMovies';
-import { WORLD_AND_UNIVERSE_MOVIES } from './worldAndUniverseMovies';
-import type { MoodPreset, Movie, WatchOrderUniverse } from '../types/movie';
+import { CATALOG_1000 } from './catalog1000.js';
+import { hydrateCatalogRows } from './catalogHydrator.js';
+import { INDIAN_MOVIES_PART_1 } from './indianMoviesPart1.js';
+import { INDIAN_MOVIES_PART_2 } from './indianMoviesPart2.js';
+import { INDIAN_MOVIES_PART_3 } from './indianMoviesPart3.js';
+import { SALMAN_KHAN_MOVIES } from './salmanKhanMovies.js';
+import { WORLD_AND_UNIVERSE_MOVIES } from './worldAndUniverseMovies.js';
+import type { MoodPreset, Movie, WatchOrderUniverse } from '../types/movie.js';
 
 const HAND_CURATED_MOVIES: Movie[] = [
   ...INDIAN_MOVIES_PART_1,
@@ -15,9 +15,7 @@ const HAND_CURATED_MOVIES: Movie[] = [
   ...WORLD_AND_UNIVERSE_MOVIES,
 ];
 
-const HYDRATED_CATALOG_MOVIES: Movie[] = hydrateCatalogRows(
-  catalogData as CompactCatalogRow[]
-);
+const HYDRATED_CATALOG_MOVIES: Movie[] = hydrateCatalogRows(CATALOG_1000);
 
 export const ALL_CURATED_MOVIES: Movie[] = (() => {
   const seenIds = new Set<string>();
@@ -431,7 +429,7 @@ export const MOOD_PRESETS: MoodPreset[] = [
   },
 ];
 
-export { CINEPHILE_QUIZ } from './quizQuestions';
+export { CINEPHILE_QUIZ } from './quizQuestions.js';
 
 export interface MovieNodeConnection {
   sourceId: string;

@@ -1,6 +1,6 @@
-import { getCatalogEngine } from './_lib/catalogIndex';
-import { errorResponse, jsonResponse } from './_lib/http';
-import { getPosterCacheStats } from './_lib/posterResolver';
+import { getCatalogEngine } from './_lib/catalogIndex.js';
+import { errorResponse, jsonResponse } from './_lib/http.js';
+import { getPosterCacheStats } from './_lib/posterResolver.js';
 
 export async function GET(request: Request): Promise<Response> {
   const startedAt = performance.now();

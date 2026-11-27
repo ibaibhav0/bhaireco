@@ -1,4 +1,4 @@
-import type { QuizQuestion } from '../types/movie';
+import type { QuizQuestion } from '../types/movie.js';
 
 export const CINEPHILE_QUIZ: QuizQuestion[] = [
   // ==================== SALMAN KHAN LORE (9) ====================

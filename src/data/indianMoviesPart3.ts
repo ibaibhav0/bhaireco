@@ -1,4 +1,4 @@
-import type { Movie } from '../types/movie';
+import type { Movie } from '../types/movie.js';
 
 export const INDIAN_MOVIES_PART_3: Movie[] = [
   // ==================== BOLLYWOOD CLASSICS & 2024-2026 RELEASES ====================

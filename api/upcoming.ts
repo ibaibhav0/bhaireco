@@ -1,6 +1,6 @@
-import { UPCOMING_RELEASES } from '../src/data/movies';
-import { errorResponse, jsonResponse } from './_lib/http';
-import { resolvePosterBatch } from './_lib/posterResolver';
+import { UPCOMING_RELEASES } from '../src/data/movies.js';
+import { errorResponse, jsonResponse } from './_lib/http.js';
+import { resolvePosterBatch } from './_lib/posterResolver.js';
 
 export async function GET(request: Request): Promise<Response> {
   const startedAt = performance.now();

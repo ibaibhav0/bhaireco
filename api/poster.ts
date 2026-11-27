@@ -1,10 +1,10 @@
-import { errorResponse, jsonResponse } from './_lib/http';
+import { errorResponse, jsonResponse } from './_lib/http.js';
 import {
   getPosterCacheStats,
   resolvePoster,
   resolvePosterBatch,
   type PosterQuery,
-} from './_lib/posterResolver';
+} from './_lib/posterResolver.js';
 
 export async function GET(request: Request): Promise<Response> {
   const startedAt = performance.now();

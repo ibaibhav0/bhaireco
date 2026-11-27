@@ -1,5 +1,5 @@
-import { ALL_CURATED_MOVIES } from '../../src/data/movies';
-import type { IndustryId, Movie, OTTPlatformId } from '../../src/types/movie';
+import { ALL_CURATED_MOVIES } from '../../src/data/movies.js';
+import type { IndustryId, Movie, OTTPlatformId } from '../../src/types/movie.js';
 
 export interface CatalogQueryParams {
   id?: string;

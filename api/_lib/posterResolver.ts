@@ -1,4 +1,4 @@
-import { InFlightCoalescer, TTLLRUCache, type CacheStats } from './lruCache';
+import { InFlightCoalescer, TTLLRUCache, type CacheStats } from './lruCache.js';
 
 export interface PosterQuery {
   id?: string;

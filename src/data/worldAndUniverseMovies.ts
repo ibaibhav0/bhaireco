@@ -1,4 +1,4 @@
-import type { Movie } from '../types/movie';
+import type { Movie } from '../types/movie.js';
 
 export const WORLD_AND_UNIVERSE_MOVIES: Movie[] = [
   // ==================== ACCURATE WATCH ORDER MISSING CHAPTERS ====================
